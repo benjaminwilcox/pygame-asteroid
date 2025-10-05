@@ -2,6 +2,8 @@
 
 A classic Asteroids arcade game remake built with Python and Pygame.
 
+<img width="1289" height="753" alt="image" src="https://github.com/user-attachments/assets/d42f0460-9cdb-4b84-ace5-e835f023468e" />
+
 ## Description
 
 Navigate your spaceship through an asteroid field, shooting asteroids to survive and rack up points. Asteroids split into smaller pieces when hit, creating an increasingly challenging gameplay experience.
@@ -85,3 +87,4 @@ The base of this project was built following the [Build Asteroids with Python](h
 ## License
 
 This project is open source and available for educational purposes.
+
