@@ -1,0 +1,58 @@
+import pygame
+import sys
+from constants import *
+from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
+from shot import Shot
+
+
+def main():
+    pygame.init()
+    pygame.font.init()
+    font = pygame.font.Font(None, 36)
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+
+    updateable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
+    Player.containers = (updateable, drawable)
+    Asteroid.containers = (asteroids, updateable, drawable)
+    AsteroidField.containers = (updateable)
+    Shot.containers = (shots, updateable, drawable)
+
+
+    player = Player(SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2)
+    AsteroidField()
+
+    dt = 0
+    score = 0
+
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return
+        updateable.update(dt)
+        for a in asteroids:
+            if a.collision(player):
+                print("Game over!")
+                sys.exit()
+            for b in shots:
+                if b.collision(a):
+                    a.split()
+                    b.kill()
+                    score += 1
+        screen.fill("black")
+        for d in drawable:
+            d.draw(screen)
+        score_text = font.render(f"Score: {score}", True, (255,255,255))
+        screen.blit(score_text, (10,10))
+        pygame.display.flip()
+        dt = clock.tick(60) / 1000
+
+
+if __name__ == "__main__":
+    main()
